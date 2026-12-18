@@ -74,4 +74,22 @@ function getMajor($dbh, $id) {
     $q->execute([$id]);
     return $q->fetch();   // false if not found
 }
+// includes the stored password hash because signin.php needs it to verify the password
+function getUserByEmail($dbh, $email) {
+    $q = $dbh->prepare(
+        "SELECT id, name, email, password, role FROM users WHERE email = ?"
+    );
+    $q->execute([$email]);
+    return $q->fetch();   // false if not found
+}
+
+// returns the new user's id; the password is hashed here, never stored as plain text.
+// role is not set here: the table's default makes every new account a normal 'user'
+function createUser($dbh, $name, $email, $password) {
+    $q = $dbh->prepare(
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
+    );
+    $q->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
+    return (int)$dbh->lastInsertId();
+}
 ?>
