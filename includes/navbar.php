@@ -1,0 +1,115 @@
+
+<?php
+require_once __DIR__ . '/language.php';
+
+$activePage = basename($_SERVER['SCRIPT_NAME']);
+
+$englishQuery = http_build_query(
+    array_merge($_GET, ['lang' => 'en'])
+);
+
+$kurdishQuery = http_build_query(
+    array_merge($_GET, ['lang' => 'ku'])
+);
+?>
+
+<header class="site-header">
+
+    <div class="container navbar">
+
+        <!-- Website Logo -->
+        <a href="index.php" class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="graduation-cap"></i>
+            </div>
+
+            <div class="brand-text">
+                <span class="brand-name">
+                    <?= uiText('site_name') ?>
+                </span>
+
+                <span class="brand-tagline">
+                    <?= uiText('site_tagline') ?>
+                </span>
+            </div>
+
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.php"
+               class="<?= $activePage === 'index.php' ? 'active' : '' ?>">
+                <?= uiText('home') ?>
+            </a>
+
+            <a href="universities.php"
+               class="<?= $activePage === 'universities.php' ? 'active' : '' ?>">
+                <?= uiText('universities') ?>
+            </a>
+
+            <a href="index.php#programs">
+                <?= uiText('majors') ?>
+            </a>
+
+            <a href="index.php#about">
+                <?= uiText('about') ?>
+            </a>
+
+            <a href="index.php#contact">
+                <?= uiText('contact') ?>
+            </a>
+
+        </nav>
+
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+
+            <!-- Language Switcher -->
+            <div class="language-switcher">
+
+                <i data-lucide="globe"></i>
+
+                <a href="?<?= htmlspecialchars($englishQuery, ENT_QUOTES, 'UTF-8') ?>"
+                   class="<?= $currentLang === 'en' ? 'selected' : '' ?>">
+                    EN
+                </a>
+
+                <span class="language-divider"></span>
+
+                <a href="?<?= htmlspecialchars($kurdishQuery, ENT_QUOTES, 'UTF-8') ?>"
+                   class="<?= $currentLang === 'ku' ? 'selected' : '' ?>">
+                    کوردی
+                </a>
+
+            </div>
+
+            <!-- Sign In: pending backend integration -->
+            <button type="button"
+                    class="btn btn-primary login-btn"
+                    disabled>
+
+                <i data-lucide="user-round"></i>
+
+                <?= uiText('sign_in') ?>
+
+            </button>
+
+            <!-- Mobile Menu -->
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
