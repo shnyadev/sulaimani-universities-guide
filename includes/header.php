@@ -27,7 +27,16 @@ require_once __DIR__ . '/language.php';
     <link rel="stylesheet" href="assests/css/style.css">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+      <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+      <script src="assests/js/main.js" defer></script>
+      
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+            if (window.lucide) {
+                  lucide.createIcons();
+            }
+      });
+      </script>
 </head>
 
-<body></body>
+<body>
