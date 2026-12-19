@@ -1,5 +1,5 @@
-
 <?php
+require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/language.php';
 
 $activePage = basename($_SERVER['SCRIPT_NAME']);
@@ -25,6 +25,7 @@ $kurdishQuery = http_build_query(
             </div>
 
             <div class="brand-text">
+
                 <span class="brand-name">
                     <?= uiText('site_name') ?>
                 </span>
@@ -32,6 +33,7 @@ $kurdishQuery = http_build_query(
                 <span class="brand-tagline">
                     <?= uiText('site_tagline') ?>
                 </span>
+
             </div>
 
         </a>
@@ -45,7 +47,7 @@ $kurdishQuery = http_build_query(
             </a>
 
             <a href="universities.php"
-               class="<?= $activePage === 'universities.php' ? 'active' : '' ?>">
+               class="<?= in_array($activePage, ['universities.php', 'university.php', 'colleges.php', 'major.php'], true) ? 'active' : '' ?>">
                 <?= uiText('universities') ?>
             </a>
 
@@ -85,16 +87,8 @@ $kurdishQuery = http_build_query(
 
             </div>
 
-            <!-- Sign In: pending backend integration -->
-            <button type="button"
-                    class="btn btn-primary login-btn"
-                    disabled>
-
-                <i data-lucide="user-round"></i>
-
-                <?= uiText('sign_in') ?>
-
-            </button>
+            <!-- Authentication Navigation -->
+            <?php include __DIR__ . '/auth_nav.php'; ?>
 
             <!-- Mobile Menu -->
             <button type="button"

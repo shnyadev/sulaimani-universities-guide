@@ -1,5 +1,5 @@
-
 <?php
+require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/language.php';
 ?>
 <!DOCTYPE html>
@@ -30,4 +30,4 @@ require_once __DIR__ . '/language.php';
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 
-<body>
+<body></body>

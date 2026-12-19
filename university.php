@@ -78,7 +78,7 @@ include 'includes/navbar.php';
         <ul>
             <?php foreach ($colleges as $college): ?>
                 <li>
-                    <a href="college.php?id=<?= (int)$college['id'] ?>">
+                    <a href="colleges.php?id=<?= (int)$college['id'] ?>">
                         <?= htmlspecialchars($college['name']) ?>
                     </a>
                 </li>
