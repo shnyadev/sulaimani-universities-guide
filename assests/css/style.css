@@ -1003,3 +1003,65 @@ html[dir="rtl"] .nav-links a {
     }
 
 }
+/* ========================================
+   Authentication Navigation
+======================================== */
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-nav a,
+.auth-nav-logout button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #084bb5;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.auth-nav a[href="signin.php"] {
+    color: #084bb5;
+    background: transparent;
+}
+
+.auth-nav a[href="signup.php"] {
+    color: #ffffff;
+    background: #084bb5;
+}
+
+.auth-nav a:hover {
+    background: #082d55;
+    border-color: #082d55;
+    color: #ffffff;
+}
+
+.auth-nav-name {
+    color: #082d55;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-nav-logout {
+    margin: 0;
+}
+
+.auth-nav-logout button {
+    background: transparent;
+    color: #084bb5;
+}
+
+.auth-nav-logout button:hover {
+    background: #084bb5;
+    color: #ffffff;
+}
