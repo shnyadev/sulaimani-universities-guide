@@ -1,5 +1,5 @@
+
 <?php
-// This page show all the universities available in sulaimani
 
 require_once 'config/dbcon.php';
 require_once 'includes/functions.php';
@@ -11,30 +11,108 @@ include 'includes/header.php';
 include 'includes/navbar.php';
 ?>
 
-<main>
-    <h1>Universities in Sulaimani</h1>
+<main class="universities-page">
 
-    <?php if (empty($universities)): ?>
-        <p>No universities found.</p>
-    <?php else: ?>
-        <div class="university-list">
-            <?php foreach ($universities as $uni): ?>
-                <div class="university-card">
-                    <?php if (!empty($uni['image'])): ?>
-                        <img src="assests/images/uni_logos/<?= htmlspecialchars($uni['image']) ?>"
-                             alt="<?= htmlspecialchars($uni['name']) ?>" width="200">
-                    <?php endif; ?>
+    <!-- Page heading -->
+    <section class="universities-hero">
 
-                    <h2>
-                        <a href="university.php?id=<?= (int)$uni['id'] ?>">
-                            <?= htmlspecialchars($uni['name']) ?>
-                        </a>
-                    </h2>
-                    <p><?= htmlspecialchars(ucfirst($uni['type'])) ?></p>
-                </div>
-            <?php endforeach; ?>
+        <div class="container">
+
+            <span class="universities-label">
+                Discover your options
+            </span>
+
+            <h1>Universities in Sulaimani</h1>
+
+            <p>
+                Explore universities and find the right
+                place for your future.
+            </p>
+
         </div>
-    <?php endif; ?>
+
+    </section>
+
+    <!-- University list -->
+    <section class="universities-section">
+
+        <div class="container">
+
+            <div class="universities-heading">
+
+                <h2>All universities</h2>
+
+                <span>
+                    <?= count($universities) ?> universities
+                </span>
+
+            </div>
+
+            <?php if (empty($universities)): ?>
+
+                <p>No universities found.</p>
+
+            <?php else: ?>
+
+                <div class="universities-grid">
+
+                    <?php foreach ($universities as $uni): ?>
+
+                        <a class="uni-list-card"
+                           href="university.php?id=<?= (int)$uni['id'] ?>">
+
+                            <div class="uni-list-logo">
+
+                                <?php if (!empty($uni['image'])): ?>
+
+                                    <img
+                                        src="assests/images/uni_logos/<?= htmlspecialchars($uni['image']) ?>"
+                                        alt="<?= htmlspecialchars($uni['name']) ?>"
+                                        loading="lazy">
+
+                                <?php else: ?>
+
+                                    <i data-lucide="university"></i>
+
+                                <?php endif; ?>
+
+                            </div>
+
+                            <div class="uni-list-content">
+
+                                <span class="uni-type-badge">
+                                    <?= htmlspecialchars(ucfirst($uni['type'])) ?>
+                                </span>
+
+                                <h2>
+                                    <?= htmlspecialchars($uni['name']) ?>
+                                </h2>
+
+                                <div class="uni-list-link">
+
+                                    <span>View details</span>
+
+                                    <i data-lucide="arrow-up-right"></i>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+
+    </section>
+
 </main>
 
 <?php include 'includes/footer.php'; ?>
+
+</body>
+</html>
