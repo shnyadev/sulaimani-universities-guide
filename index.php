@@ -1,8 +1,12 @@
+<?php
+require_once __DIR__ . '/config/dbcon.php';
+require_once __DIR__ . '/includes/functions.php';
 
-<?php include __DIR__ . '/includes/header.php'; ?>
+$universities = getUniversityBasic($dbh);
 
-<?php include __DIR__ . '/includes/navbar.php'; ?>
-
+include __DIR__ . '/includes/header.php';
+include __DIR__ . '/includes/navbar.php';
+?>
 
 <main>
 
@@ -30,32 +34,22 @@
             : 'Explore colleges and majors'
     ];
 
-    $featuredUniversities = [
-        [
-            'name' => $isKurdish
-                ? 'زانکۆی سلێمانی'
-                : 'University of Sulaimani',
-            'type' => $homeText['public'],
-            'image' => 'sulaimani.jpg',
-            'search' => 'University of Sulaimani'
-        ],
-        [
-            'name' => $isKurdish
-                ? 'زانکۆی کۆمار'
-                : 'Komar University',
-            'type' => $homeText['private'],
-            'image' => 'komar.jpg',
-            'search' => 'Komar'
-        ],
-        [
-            'name' => $isKurdish
-                ? 'زانکۆی ئەمریکی لە عێراق'
-                : 'American University of Iraq, Sulaimani',
-            'type' => $homeText['private'],
-            'image' => 'auis.jpg',
-            'search' => 'American University'
-        ]
+    $featuredUniversities = [];
+
+    $featuredNames = [
+        'University of Sulaimani',
+        'Komar',
+        'American University'
     ];
+
+    foreach ($featuredNames as $featuredName) {
+        foreach ($universities as $uni) {
+            if (stripos(trim($uni['name']), $featuredName) === 0) {
+                $featuredUniversities[] = $uni;
+                break;
+            }
+        }
+}
     ?>
 
     <!-- HERO SECTION -->
@@ -190,13 +184,13 @@
 
                     <a
                         class="home-university-card"
-                        href="universities.php?search=<?= urlencode($university['search']) ?>"
+                        href="university.php?id=<?= (int)$university['id'] ?>"
                     >
 
                         <div class="home-card-image">
 
                             <img
-                                src="assests/images/<?= htmlspecialchars($university['image'], ENT_QUOTES, 'UTF-8') ?>"
+                                src="assests/images/uni_logos/<?= htmlspecialchars($university['image'], ENT_QUOTES, 'UTF-8') ?>"
                                 alt="<?= htmlspecialchars($university['name'], ENT_QUOTES, 'UTF-8') ?>"
                                 loading="lazy"
                             >
@@ -207,12 +201,12 @@
 
                             <span class="home-card-type">
 
-                                <?= $university['type'] ?>
+                                <?= uiText(strtolower($university['type'])) ?>
 
                             </span>
 
                             <h3>
-                                <?= $university['name'] ?>
+                                <?= htmlspecialchars($university['name'], ENT_QUOTES, 'UTF-8') ?>
                             </h3>
 
                             <p>
