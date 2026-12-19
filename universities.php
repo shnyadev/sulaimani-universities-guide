@@ -44,15 +44,82 @@ include 'includes/navbar.php';
 
         <div class="container">
 
-            <div class="universities-heading">
+                <!-- Search and filters -->
 
-                <h2>All universities</h2>
+        <div class="uni-filter-panel">
 
-                <span>
-                    <?= count($universities) ?> universities
-                </span>
+            <form class="uni-search-form"
+                action="universities.php"
+                method="GET">
+
+                <i data-lucide="search"></i>
+
+                <input
+                    type="search"
+                    name="search"
+                    placeholder="<?= uiText('search_placeholder') ?>"
+                    value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+                >
+
+                <input type="hidden"
+                    name="type"
+                    value="<?= htmlspecialchars($type, ENT_QUOTES, 'UTF-8') ?>">
+
+                <button type="submit">
+                    <?= uiText('search') ?>
+                </button>
+
+            </form>
+
+            <div class="uni-filter-buttons">
+
+                <?php
+                $filters = [
+                    '' => 'all_universities',
+                    'public' => 'public',
+                    'private' => 'private'
+                ];
+                ?>
+
+                <?php foreach ($filters as $value => $label): ?>
+
+                    <a class="uni-filter-btn <?= $type === $value ? 'active' : '' ?>"
+                    href="universities.php?<?= htmlspecialchars(http_build_query([
+                        'type' => $value,
+                        'search' => $search
+                    ]), ENT_QUOTES, 'UTF-8') ?>">
+
+                        <?= uiText($label) ?>
+
+                    </a>
+
+                <?php endforeach; ?>
+
+                <?php if ($search !== '' || $type !== ''): ?>
+
+                    <a href="universities.php"
+                    class="uni-clear-filter">
+
+                        <i data-lucide="x"></i>
+                        <?= uiText('clear_filters') ?>
+
+                    </a>
+
+                <?php endif; ?>
 
             </div>
+
+                </div>
+
+        <div class="universities-heading">
+
+            <h2>All universities</h2>
+
+            <span>
+                <?= count($universities) ?> universities
+            </span>
+
+        </div>
 
             <?php if (empty($universities)): ?>
 
