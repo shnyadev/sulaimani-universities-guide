@@ -13,6 +13,8 @@ return [
     'contact' => 'Contact',
     'news' => 'News',
     'sign_in' => 'Sign in',
+    'sign_up' => 'Sign up',
+    'log_out' => 'Log out',
 
     // Hero section
     'hero_label' => 'DISCOVER YOUR NEXT CHAPTER',
