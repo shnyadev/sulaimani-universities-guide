@@ -5,7 +5,13 @@ require_once 'config/dbcon.php';
 require_once 'includes/functions.php';
 require_once 'includes/auth.php';
 
-$universities = getUniversityBasic($dbh);
+$search = isset($_GET['search']) && is_string($_GET['search'])
+    ? trim($_GET['search']) : '';
+
+$type = isset($_GET['type']) && is_string($_GET['type'])
+    ? strtolower(trim($_GET['type'])) : '';
+
+$universities = getUniversityBasic($dbh, $search, $type);
 
 include 'includes/header.php';
 include 'includes/navbar.php';

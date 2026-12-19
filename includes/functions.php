@@ -1,9 +1,51 @@
 <?php
 // for the list page, includes basic information only
 
-function getUniversityBasic($dbh) {
-    $q = $dbh->prepare("SELECT id, name, type, image FROM universities ORDER BY name");
-    $q->execute();
+function getUniversityBasic($dbh, $search = '', $type = '') {
+
+    $sql = "SELECT id, name, type, image
+            FROM universities
+            WHERE 1 = 1";
+
+    $params = [];
+
+    if ($search !== '') {
+
+        $sql .= " AND (
+            universities.name LIKE ?
+
+            OR EXISTS (
+                SELECT 1 FROM colleges c
+                WHERE c.university_id = universities.id
+                AND c.name LIKE ?
+            )
+
+            OR EXISTS (
+                SELECT 1 FROM colleges c
+                JOIN majors m ON m.college_id = c.id
+                WHERE c.university_id = universities.id
+                AND m.name LIKE ?
+            )
+        )";
+
+        $keyword = '%' . $search . '%';
+
+        $params[] = $keyword;
+        $params[] = $keyword;
+        $params[] = $keyword;
+    }
+
+    if (in_array($type, ['public', 'private'], true)) {
+
+        $sql .= " AND LOWER(universities.type) = ?";
+        $params[] = $type;
+    }
+
+    $sql .= " ORDER BY name";
+
+    $q = $dbh->prepare($sql);
+    $q->execute($params);
+
     return $q->fetchAll();
 }
 
