@@ -9,6 +9,7 @@ return [
     'universities' => 'زانکۆکان',
     'colleges' => 'کۆلێژەکان',
     'majors' => 'بەشەکان',
+    'major_quiz' => 'دۆزینەوەی بەش',
     'about' => 'دەربارە',
     'contact' => 'پەیوەندی',
     'news' => 'هەواڵەکان',

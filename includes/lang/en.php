@@ -9,6 +9,7 @@ return [
     'universities' => 'Universities',
     'colleges' => 'Colleges',
     'majors' => 'Majors',
+    'major_quiz' => 'Find your major',
     'about' => 'About',
     'contact' => 'Contact',
     'news' => 'News',
