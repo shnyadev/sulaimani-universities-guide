@@ -63,7 +63,12 @@ $kurdishQuery = http_build_query(
                 <?= uiText('contact') ?>
             </a>
 
-        </nav>
+            <!-- Mobile Authentication -->
+            <div class="mobile-auth">
+                <?php include __DIR__ . '/auth_nav.php'; ?>
+            </div>
+
+            </nav>
 
         <!-- Navigation Actions -->
         <div class="nav-actions">
@@ -87,8 +92,10 @@ $kurdishQuery = http_build_query(
 
             </div>
 
-            <!-- Authentication Navigation -->
-            <?php include __DIR__ . '/auth_nav.php'; ?>
+            <!-- Desktop Authentication -->
+            <div class="desktop-auth">
+                <?php include __DIR__ . '/auth_nav.php'; ?>
+            </div>
 
             <!-- Mobile Menu -->
             <button type="button"
