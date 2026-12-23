@@ -1,16 +1,35 @@
 <?php
-// Sign in / Sign up links for guests, the user's name and a Log out button for logged-in users.
-// The page must load includes/auth.php at its top, before any output.
+// Authentication navigation for guests and logged-in users.
 ?>
+
 <div class="auth-nav">
+
     <?php if (isLoggedIn()): ?>
-        <span class="auth-nav-name"><?= htmlspecialchars(currentUserName()) ?></span>
+
+        <span class="auth-nav-name">
+            <?= htmlspecialchars(currentUserName()) ?>
+        </span>
+
         <form method="post" action="logout.php" class="auth-nav-logout">
+
             <?= csrfField() ?>
-            <button type="submit">Log out</button>
+
+            <button type="submit">
+                <?= uiText('log_out') ?>
+            </button>
+
         </form>
+
     <?php else: ?>
-        <a href="signin.php">Sign in</a>
-        <a href="signup.php">Sign up</a>
+
+        <a href="signin.php">
+            <?= uiText('sign_in') ?>
+        </a>
+
+        <a href="signup.php">
+            <?= uiText('sign_up') ?>
+        </a>
+
     <?php endif; ?>
+
 </div>
