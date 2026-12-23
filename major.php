@@ -200,20 +200,20 @@ include 'includes/navbar.php';
 
 
             <!-- BACK BUTTON -->
-            <div class="md-actions">
+        <div class="md-actions">
 
-                <a class="md-back-button"
-                   href="colleges.php?id=<?= (int)$major['college_id'] ?>&amp;lang=<?= $language ?>">
+            <a class="md-back-button"
+            href="majors.php?lang=<?= $language ?>">
 
-                    <i data-lucide="arrow-left"></i>
+                <i data-lucide="arrow-left"></i>
 
-                    <?= $isKurdish
-                        ? 'گەڕانەوە بۆ کۆلێژ'
-                        : 'Explore other study programs' ?>
+                <?= $isKurdish
+                    ? 'گەڕانەوە بۆ هەموو بەشەکان'
+                    : 'Back to all study programs' ?>
 
-                </a>
+            </a>
 
-            </div>
+        </div>
 
         </div>
     </section>
