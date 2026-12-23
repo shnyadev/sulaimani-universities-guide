@@ -230,6 +230,9 @@ include __DIR__ . '/includes/navbar.php';
     </section>
 
 </main>
+                    <?php include 'includes/footer.php'; ?>
 
+</body>
+</html>
 </body>
 </html>
