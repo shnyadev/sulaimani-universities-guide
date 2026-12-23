@@ -61,7 +61,8 @@ $kurdishQuery = http_build_query(
                 <?= uiText('about') ?>
             </a>
 
-            <a href="index.php#contact">
+           <a href="contact.php"
+            class="<?= $activePage === 'contact.php' ? 'active' : '' ?>">
                 <?= uiText('contact') ?>
             </a>
 
