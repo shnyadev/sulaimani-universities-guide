@@ -20,6 +20,7 @@ if (!$college) {
 $majors = getMajorsByCollege($dbh, $id);
 
 include 'includes/header.php';
+$isKurdish = ($currentLang === 'ku');
 include 'includes/navbar.php';
 ?>
 
@@ -48,7 +49,7 @@ include 'includes/navbar.php';
 
                 <div class="cd-hero-text">
 
-                    <span class="cd-label">College</span>
+                    <span class="cd-label"><?= $isKurdish ? 'کۆلێژ' : 'College' ?></span>
 
                     <h1>
                         <?= htmlspecialchars($college['name']) ?>
@@ -76,9 +77,9 @@ include 'includes/navbar.php';
 
             <div class="cd-heading">
 
-                <h2>Study programs</h2>
+                <h2><?= uiText('study_programs') ?></h2>
 
-                <span><?= count($majors) ?> majors</span>
+                <span><?= count($majors) ?> <?= $isKurdish ? 'بەش' : 'majors' ?></span>
 
             </div>
 
@@ -90,11 +91,12 @@ include 'includes/navbar.php';
                         <i data-lucide="book-open"></i>
                     </div>
 
-                    <h3>No study programs available yet</h3>
+                    <h3><?= $isKurdish ? 'هێشتا هیچ بەرنامەیەکی خوێندن زیاد نەکراوە' : 'No study programs available yet' ?></h3>
 
                     <p>
-                        Study programs will appear here
-                        once they are added.
+                        <?= $isKurdish
+                            ? 'بەرنامەکانی خوێندن لێرە دەردەکەون کاتێک زیاد دەکرێن.'
+                            : 'Study programs will appear here once they are added.' ?>
                     </p>
 
                     <a class="cd-empty-button"
@@ -102,7 +104,7 @@ include 'includes/navbar.php';
 
                         <i data-lucide="arrow-left"></i>
 
-                        Back to university
+                        <?= $isKurdish ? 'گەڕانەوە بۆ زانکۆ' : 'Back to university' ?>
 
                     </a>
 
@@ -128,7 +130,7 @@ include 'includes/navbar.php';
                                 </h3>
 
                                 <p>
-                                    <?= htmlspecialchars($major['degree_level'] ?? '') ?>
+                                    <?= translateDegree($major['degree_level'] ?? '') ?>
                                 </p>
 
                             </div>

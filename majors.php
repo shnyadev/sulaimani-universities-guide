@@ -180,7 +180,7 @@ include 'includes/navbar.php';
                                     <?= $degree === $level
                                         ? 'selected' : '' ?>>
 
-                                    <?= htmlspecialchars($level) ?>
+                                    <?= translateDegree($level) ?>
 
                                 </option>
 
@@ -236,9 +236,7 @@ include 'includes/navbar.php';
                                 </div>
 
                                 <span class="mp-degree">
-                                    <?= htmlspecialchars(
-                                        $major['degree_level'] ?? '—'
-                                    ) ?>
+                                    <?= translateDegree($major['degree_level'] ?? '') ?>
                                 </span>
 
                             </div>
@@ -284,9 +282,7 @@ include 'includes/navbar.php';
                                 <span>
                                     <i data-lucide="languages"></i>
 
-                                    <?= htmlspecialchars(
-                                        $major['study_language'] ?? '—'
-                                    ) ?>
+                                    <?= translateStudyLanguage($major['study_language'] ?? '') ?>
                                 </span>
 
                             </div>
