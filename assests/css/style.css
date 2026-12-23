@@ -1452,3 +1452,420 @@ html[dir="rtl"] .nav-links a {
 .universities-grid {
     width: 100%;
 }
+/* ========================================
+   UNIVERSITY DETAILS PAGE
+======================================== */
+
+.ud-page {
+    background: #f4f6fa;
+    min-height: 100vh;
+}
+
+/* HERO */
+
+.ud-hero {
+    background: #0b2d50;
+    color: #ffffff;
+    padding: 40px 0 65px;
+}
+
+.ud-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #b9d6f5;
+    font-size: 14px;
+    text-decoration: none;
+    margin-bottom: 32px;
+}
+
+.ud-back:hover {
+    color: #ffffff;
+}
+
+.ud-back svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ud-hero-content {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.ud-logo {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ud-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ud-logo svg {
+    width: 65px;
+    height: 65px;
+    color: #104eaa;
+}
+
+.ud-hero-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ud-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #b9d6f5;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.ud-hero-text h1 {
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 0 18px;
+}
+
+.ud-hero-text p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #c8d9ec;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.ud-hero-text p svg {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    margin-top: 4px;
+}
+
+/* PAGE BODY */
+
+.ud-body {
+    padding: 36px 0 65px;
+}
+
+/* QUICK INFORMATION */
+
+.ud-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 45px;
+}
+
+.ud-info-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.ud-info-card > svg {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    color: #104eaa;
+}
+
+.ud-info-card span {
+    display: block;
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.ud-info-card h3 {
+    color: #0b2d50;
+    font-size: 20px;
+    margin: 0;
+}
+
+.ud-info-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #104eaa;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ud-info-card a svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* SECTION HEADINGS */
+
+.ud-section {
+    margin-bottom: 45px;
+}
+
+.ud-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ud-section-heading h2,
+.ud-panel h2 {
+    color: #0b2d50;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ud-section-heading > span {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* COLLEGE CARDS */
+
+.ud-colleges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.ud-college-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.ud-college-card:hover {
+    border-color: #104eaa;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(11, 45, 80, 0.07);
+}
+
+.ud-college-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #edf4ff;
+    border-radius: 12px;
+    color: #104eaa;
+}
+
+.ud-college-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ud-college-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ud-college-text h3 {
+    color: #0b2d50;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.ud-college-text p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+.ud-college-arrow {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #104eaa;
+}
+
+/* CONTACT AND MAP */
+
+.ud-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.ud-panel {
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 16px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.ud-panel h2 {
+    margin-bottom: 25px;
+}
+
+.ud-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.ud-contact-row:last-child {
+    border-bottom: none;
+}
+
+.ud-contact-row > svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: #104eaa;
+}
+
+.ud-contact-row > div {
+    min-width: 0;
+}
+
+.ud-contact-row span {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.ud-contact-row p {
+    color: #0b2d50;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* MAP - PREVENT NAVBAR OVERLAP */
+
+.ud-map {
+    width: 100%;
+    height: 340px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+}
+
+/* KURDISH RTL */
+
+[dir="rtl"] .ud-back svg {
+    transform: rotate(180deg);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .ud-colleges-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ud-info-card {
+        padding: 20px;
+    }
+
+    .ud-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .ud-hero {
+        padding: 28px 0 35px;
+    }
+
+    .ud-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .ud-logo {
+        width: 110px;
+        height: 110px;
+        padding: 15px;
+    }
+
+    .ud-hero-text h1 {
+        font-size: 29px;
+    }
+
+    .ud-hero-text p {
+        font-size: 14px;
+    }
+
+    .ud-info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 32px;
+    }
+
+    .ud-colleges-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .ud-section-heading h2,
+    .ud-panel h2 {
+        font-size: 22px;
+    }
+
+    .ud-college-card {
+        padding: 17px;
+    }
+
+    .ud-panel {
+        padding: 20px;
+    }
+
+    .ud-map {
+        height: 280px;
+    }
+
+    .ud-body {
+        padding: 24px 0 40px;
+    }
+
+}
