@@ -3168,3 +3168,74 @@ html[dir="rtl"] .auth-input-wrap input[type="email"]::placeholder {
     direction: rtl;
     text-align: right;
 }
+/* =========================================
+   SIGN UP PAGE
+========================================= */
+
+.auth-signup .auth-panel {
+    padding-block: 40px;
+}
+
+.auth-signup .auth-form {
+    gap: 18px;
+}
+
+.auth-signup .auth-field-hint {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #7b8794;
+    text-align: start;
+}
+
+.auth-signup .auth-layout {
+    height: auto;
+}
+
+.auth-signup .auth-input-wrap {
+    min-width: 0;
+}
+
+.auth-signup .auth-input-wrap input {
+    min-width: 0;
+}
+
+/* Kurdish email placeholder */
+
+html[dir="rtl"] .auth-signup input[type="email"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Mobile sign up */
+
+@media (max-width: 600px) {
+
+    .auth-signup .auth-intro {
+        display: none;
+    }
+
+    .auth-signup .auth-panel {
+        padding: 30px 22px;
+    }
+
+    .auth-signup .auth-form {
+        gap: 16px;
+    }
+
+    .auth-signup .auth-layout {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .auth-signup .auth-panel-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .auth-signup .auth-bottom {
+        flex-wrap: wrap;
+    }
+
+}
