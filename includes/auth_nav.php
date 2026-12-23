@@ -6,11 +6,11 @@
 
     <?php if (isLoggedIn()): ?>
 
-         <?php if (isAdmin()): ?>
-              <a href="admin/index.php" class="auth-nav-admin">
-                  Admin panel
-              </a>
-         <?php endif; ?>
+        <?php if (isAdmin()): ?>
+            <a href="admin/index.php" class="auth-nav-admin">
+                <?= uiText('admin_panel') ?>
+            </a>
+        <?php endif; ?>
 
         <span class="auth-nav-name">
             <?= htmlspecialchars(currentUserName()) ?>

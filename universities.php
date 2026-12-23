@@ -14,6 +14,7 @@ $type = isset($_GET['type']) && is_string($_GET['type'])
 $universities = getUniversityBasic($dbh, $search, $type);
 
 include 'includes/header.php';
+$isKurdish = ($currentLang === 'ku');
 include 'includes/navbar.php';
 ?>
 
@@ -25,14 +26,15 @@ include 'includes/navbar.php';
         <div class="container">
 
             <span class="universities-label">
-                Discover your options
+                <?= $isKurdish ? 'بژاردەکانت بناسە' : 'Discover your options' ?>
             </span>
 
-            <h1>Universities in Sulaimani</h1>
+            <h1><?= $isKurdish ? 'زانکۆکانی سلێمانی' : 'Universities in Sulaimani' ?></h1>
 
             <p>
-                Explore universities and find the right
-                place for your future.
+                <?= $isKurdish
+                    ? 'زانکۆکان بناسە و باشترین شوێن بۆ داهاتووت هەڵبژێرە.'
+                    : 'Explore universities and find the right place for your future.' ?>
             </p>
 
         </div>
@@ -113,17 +115,17 @@ include 'includes/navbar.php';
 
         <div class="universities-heading">
 
-            <h2>All universities</h2>
+            <h2><?= uiText('all_universities') ?></h2>
 
             <span>
-                <?= count($universities) ?> universities
+                <?= count($universities) ?> <?= $isKurdish ? 'زانکۆ' : 'universities' ?>
             </span>
 
         </div>
 
             <?php if (empty($universities)): ?>
 
-                <p>No universities found.</p>
+                <p><?= uiText('no_results') ?></p>
 
             <?php else: ?>
 
@@ -154,7 +156,7 @@ include 'includes/navbar.php';
                             <div class="uni-list-content">
 
                                 <span class="uni-type-badge">
-                                    <?= htmlspecialchars(ucfirst($uni['type'])) ?>
+                                    <?= uiText(strtolower($uni['type'])) ?>
                                 </span>
 
                                 <h2>
@@ -163,7 +165,7 @@ include 'includes/navbar.php';
 
                                 <div class="uni-list-link">
 
-                                    <span>View details</span>
+                                    <span><?= uiText('view_details') ?></span>
 
                                     <i data-lucide="arrow-up-right"></i>
 

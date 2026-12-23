@@ -15,6 +15,7 @@ return [
     'sign_in' => 'Sign in',
     'sign_up' => 'Sign up',
     'log_out' => 'Log out',
+    'admin_panel' => 'Admin panel',
 
     // Hero section
     'hero_label' => 'DISCOVER YOUR NEXT CHAPTER',

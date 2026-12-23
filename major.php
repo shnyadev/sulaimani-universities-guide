@@ -96,9 +96,7 @@ include 'includes/navbar.php';
                         </span>
 
                         <strong>
-                            <?= htmlspecialchars(
-                                $major['degree_level'] ?? '—'
-                            ) ?>
+                            <?= translateDegree($major['degree_level'] ?? '') ?>
                         </strong>
                     </div>
 
@@ -152,9 +150,7 @@ include 'includes/navbar.php';
                         </span>
 
                         <strong>
-                            <?= htmlspecialchars(
-                                $major['study_language'] ?? '—'
-                            ) ?>
+                            <?= translateStudyLanguage($major['study_language'] ?? '') ?>
                         </strong>
                     </div>
 
