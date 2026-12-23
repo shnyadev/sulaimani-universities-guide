@@ -134,4 +134,87 @@ function createUser($dbh, $name, $email, $password) {
     $q->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT)]);
     return (int)$dbh->lastInsertId();
 }
+// Retrieve all study programs with optional filters
+function getAllMajors($dbh, $search = '', $universityId = 0, $collegeId = 0, $degree = '') {
+
+    $sql = "SELECT
+                m.id,
+                m.name,
+                m.degree_level,
+                m.duration_years,
+                m.study_language,
+                c.id AS college_id,
+                c.name AS college_name,
+                u.id AS university_id,
+                u.name AS university_name
+            FROM majors m
+            JOIN colleges c ON c.id = m.college_id
+            JOIN universities u ON u.id = c.university_id
+            WHERE 1 = 1";
+
+    $params = [];
+
+    if ($search !== '') {
+        $sql .= " AND (
+            m.name LIKE ?
+            OR c.name LIKE ?
+            OR u.name LIKE ?
+        )";
+
+        $keyword = '%' . $search . '%';
+
+        $params[] = $keyword;
+        $params[] = $keyword;
+        $params[] = $keyword;
+    }
+
+    if ($universityId > 0) {
+        $sql .= " AND u.id = ?";
+        $params[] = $universityId;
+    }
+
+    if ($collegeId > 0) {
+        $sql .= " AND c.id = ?";
+        $params[] = $collegeId;
+    }
+
+    if ($degree !== '') {
+        $sql .= " AND m.degree_level = ?";
+        $params[] = $degree;
+    }
+
+    $sql .= " ORDER BY m.name, u.name";
+
+    $q = $dbh->prepare($sql);
+    $q->execute($params);
+
+    return $q->fetchAll();
+}
+// Retrieve colleges for the filter menu
+function getMajorFilterColleges($dbh) {
+
+    $q = $dbh->query(
+        "SELECT c.id, c.name, c.university_id,
+                u.name AS university_name
+         FROM colleges c
+         JOIN universities u ON u.id = c.university_id
+         ORDER BY c.name, u.name"
+    );
+
+    return $q->fetchAll();
+}
+
+// Retrieve available degree levels
+function getDegreeLevels($dbh) {
+
+    $q = $dbh->query(
+        "SELECT DISTINCT degree_level
+         FROM majors
+         WHERE degree_level IS NOT NULL
+         AND degree_level <> ''
+         ORDER BY degree_level"
+    );
+
+    return $q->fetchAll(PDO::FETCH_COLUMN);
+}
 ?>

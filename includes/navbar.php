@@ -47,11 +47,12 @@ $kurdishQuery = http_build_query(
             </a>
 
             <a href="universities.php"
-               class="<?= in_array($activePage, ['universities.php', 'university.php', 'colleges.php', 'major.php'], true) ? 'active' : '' ?>">
+            class="<?= in_array($activePage, ['universities.php', 'university.php', 'colleges.php'], true) ? 'active' : '' ?>">
                 <?= uiText('universities') ?>
             </a>
 
-            <a href="index.php#programs">
+            <a href="majors.php"
+            class="<?= in_array($activePage, ['majors.php', 'major.php'], true) ? 'active' : '' ?>">
                 <?= uiText('majors') ?>
             </a>
 
