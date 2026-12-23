@@ -13,7 +13,7 @@ $languageHints  = ['English', 'Kurdish', 'Arabic', 'English & Kurdish', 'English
 
 $emptyForm = [
     'id' => 0, 'college_id' => getInt('college_id'), 'name' => '', 'degree_level' => 'Bachelor',
-    'duration_years' => '4', 'study_language' => 'English', 'admission_info' => '', 'description' => '',
+    'duration_years' => '4', 'study_language' => 'English', 'description' => '',
 ];
 $form = $emptyForm;
 
@@ -38,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'degree_level'   => postValue('degree_level'),
             'duration_years' => trim(postValue('duration_years')),
             'study_language' => trim(postValue('study_language')),
-            'admission_info' => trim(postValue('admission_info')),
             'description'    => trim(postValue('description')),
         ];
 
@@ -63,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             $params = [
                 $form['college_id'], $form['name'], $form['degree_level'], (int)$form['duration_years'],
-                $form['study_language'], $form['admission_info'], $form['description'],
+                $form['study_language'], $form['description'],
             ];
             try {
                 if ($form['id'] > 0) {
@@ -71,21 +70,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $dbh->prepare(
                         'UPDATE majors
                          SET college_id = ?, name = ?, degree_level = ?, duration_years = ?,
-                             study_language = ?, admission_info = ?, description = ?
+                             study_language = ?, Description = ?
                          WHERE id = ?'
                     )->execute($params);
                 } else {
                     $dbh->prepare(
                         'INSERT INTO majors
-                            (college_id, name, degree_level, duration_years, study_language, admission_info, description)
-                         VALUES (?, ?, ?, ?, ?, ?, ?)'
+                            (college_id, name, degree_level, duration_years, study_language, Description)
+                         VALUES (?, ?, ?, ?, ?, ?)'
                     )->execute($params);
                 }
                 flash('success', $form['id'] > 0 ? 'Major updated.' : 'Major added.');
                 redirect('majors.php?college_id=' . $form['college_id']);
             } catch (PDOException $e) {
                 error_log($e->getMessage());
-                $errors[] = 'Database error: the major could not be saved. (Did you run admin/setup.sql?)';
+                $errors[] = 'Database error: the major could not be saved.';
             }
         }
         $action = 'form';
@@ -101,7 +100,7 @@ if ($action === 'add') {
 
 if ($action === 'edit') {
     $q = $dbh->prepare(
-        'SELECT id, college_id, name, degree_level, duration_years, study_language, admission_info, description
+        'SELECT id, college_id, name, degree_level, duration_years, study_language, Description AS description
          FROM majors WHERE id = ?'
     );
     $q->execute([getInt('id')]);
@@ -235,12 +234,6 @@ include __DIR__ . '/includes/layout_header.php';
             <div class="field field-full">
                 <label for="description">Description <small>(shown on the major page)</small></label>
                 <textarea id="description" name="description" rows="6"><?= e($form['description']) ?></textarea>
-            </div>
-
-            <div class="field field-full">
-                <label for="admission_info">Admission information</label>
-                <textarea id="admission_info" name="admission_info" rows="4"
-                          placeholder="Requirements, minimum grade, tuition…"><?= e($form['admission_info']) ?></textarea>
             </div>
 
         </div>
