@@ -8,7 +8,7 @@ require_once __DIR__ . '/includes/admin_bootstrap.php';
 $action = getString('action') ?: 'list';
 $errors = [];
 
-$emptyForm = ['id' => 0, 'university_id' => getInt('university_id'), 'name' => '', 'description' => ''];
+$emptyForm = ['id' => 0, 'university_id' => getInt('university_id'), 'name' => ''];
 $form = $emptyForm;
 
 // =====================================================================
@@ -33,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'id'            => postInt('id'),
             'university_id' => postInt('university_id'),
             'name'          => trim(postValue('name')),
-            'description'   => trim(postValue('description')),
         ];
 
         $q = $dbh->prepare('SELECT COUNT(*) FROM universities WHERE id = ?');
@@ -48,11 +47,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             try {
                 if ($form['id'] > 0) {
-                    $dbh->prepare('UPDATE colleges SET university_id = ?, name = ?, description = ? WHERE id = ?')
-                        ->execute([$form['university_id'], $form['name'], $form['description'], $form['id']]);
+                    $dbh->prepare('UPDATE colleges SET university_id = ?, name = ? WHERE id = ?')
+                        ->execute([$form['university_id'], $form['name'], $form['id']]);
                 } else {
-                    $dbh->prepare('INSERT INTO colleges (university_id, name, description) VALUES (?, ?, ?)')
-                        ->execute([$form['university_id'], $form['name'], $form['description']]);
+                    $dbh->prepare('INSERT INTO colleges (university_id, name) VALUES (?, ?)')
+                        ->execute([$form['university_id'], $form['name']]);
                 }
                 flash('success', $form['id'] > 0 ? 'College updated.' : 'College added.');
                 redirect('colleges.php?university_id=' . $form['university_id']);
@@ -73,7 +72,7 @@ if ($action === 'add') {
 }
 
 if ($action === 'edit') {
-    $q = $dbh->prepare('SELECT id, university_id, name, description FROM colleges WHERE id = ?');
+    $q = $dbh->prepare('SELECT id, university_id, name FROM colleges WHERE id = ?');
     $q->execute([getInt('id')]);
     $row = $q->fetch();
     if (!$row) {
@@ -90,7 +89,7 @@ if ($action !== 'form') {
     $filterUni = getInt('university_id');
     $search    = getString('search');
 
-    $sql = 'SELECT c.id, c.name, c.description, u.id AS university_id, u.name AS university_name,
+    $sql = 'SELECT c.id, c.name, u.id AS university_id, u.name AS university_name,
                    (SELECT COUNT(*) FROM majors m WHERE m.college_id = c.id) AS major_count
             FROM colleges c
             JOIN universities u ON u.id = c.university_id
@@ -152,11 +151,6 @@ include __DIR__ . '/includes/layout_header.php';
                 <label for="name">College name <span class="req">*</span></label>
                 <input type="text" id="name" name="name" maxlength="150" required value="<?= e($form['name']) ?>">
             </div>
-
-            <div class="field field-full">
-                <label for="description">Description</label>
-                <textarea id="description" name="description" rows="6"><?= e($form['description']) ?></textarea>
-            </div>
         </div>
 
         <div class="admin-form-actions">
@@ -206,12 +200,7 @@ include __DIR__ . '/includes/layout_header.php';
                     <tbody>
                     <?php foreach ($colleges as $c): ?>
                         <tr>
-                            <td>
-                                <strong><?= e($c['name']) ?></strong>
-                                <?php if ($c['description'] !== ''): ?>
-                                    <div class="admin-muted admin-small"><?= e(shorten($c['description'], 90)) ?></div>
-                                <?php endif; ?>
-                            </td>
+                            <td><strong><?= e($c['name']) ?></strong></td>
                             <td><?= e($c['university_name']) ?></td>
                             <td><a class="admin-link" href="majors.php?college_id=<?= (int)$c['id'] ?>"><?= (int)$c['major_count'] ?></a></td>
                             <td class="col-actions">
