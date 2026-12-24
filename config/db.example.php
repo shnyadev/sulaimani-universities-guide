@@ -15,7 +15,7 @@ $options = [
 ];
 
 try {
-    $pdo = new PDO($dsn, $dbuser, $dbpass, $options);  
+    $dbh = new PDO($dsn, $dbuser, $dbpass, $options);  
 } catch (PDOException $e) {
     
     error_log($e->getMessage());

@@ -105,7 +105,7 @@ function getMajorsByCollege($dbh, $collegeId) {
 function getMajor($dbh, $id) {
     $q = $dbh->prepare(
         "SELECT m.id, m.name, m.degree_level, m.duration_years,
-                m.study_language, m.description,
+                m.study_language, m.Description AS description,
                 c.id AS college_id, c.name AS college_name,
                 u.id AS university_id, u.name AS university_name
          FROM majors m

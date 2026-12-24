@@ -1,8 +1,74 @@
 <?php
-include 'includes/header.php';
+require_once 'config/dbcon.php';
+require_once 'includes/auth.php';
+require_once 'includes/language.php';
 
 $isKurdish = ($direction === 'rtl');
+$errors    = [];
+$sent      = isset($_GET['sent']);
+$formData  = ['name' => '', 'email' => '', 'subject' => '', 'message' => ''];
 
+$subjectLabels = [
+    'general'    => 'General inquiry',
+    'university' => 'University information',
+    'program'    => 'Study programs',
+    'feedback'   => 'Feedback',
+    'technical'  => 'Technical issue',
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $formData = [
+        'name'    => trim(postValue('name')),
+        'email'   => trim(postValue('email')),
+        'subject' => trim(postValue('subject')),
+        'message' => trim(postValue('message')),
+    ];
+
+    if (!verifyCsrf(postValue('csrf_token'))) {
+        $errors[] = $isKurdish
+            ? 'ماوەی دانیشتنەکەت تەواو بووە. تکایە دووبارە هەوڵ بدەرەوە.'
+            : 'Your session expired. Please try again.';
+    } else {
+        if ($formData['name'] === '' || mb_strlen($formData['name']) > 150) {
+            $errors[] = $isKurdish
+                ? 'تکایە ناوی تەواوت بنووسە.'
+                : 'Please enter your full name.';
+        }
+        if (!filter_var($formData['email'], FILTER_VALIDATE_EMAIL) || strlen($formData['email']) > 150) {
+            $errors[] = $isKurdish
+                ? 'تکایە ئیمەیڵێکی دروست بنووسە.'
+                : 'Please enter a valid email address.';
+        }
+        if ($formData['message'] === '') {
+            $errors[] = $isKurdish
+                ? 'تکایە نامەکەت بنووسە.'
+                : 'Please enter your message.';
+        }
+
+        if (!$errors) {
+            $fullMessage = $formData['message'];
+            if (isset($subjectLabels[$formData['subject']])) {
+                $fullMessage = '[' . $subjectLabels[$formData['subject']] . "] \n" . $fullMessage;
+            }
+
+            try {
+                $q = $dbh->prepare(
+                    'INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)'
+                );
+                $q->execute([$formData['name'], $formData['email'], $fullMessage]);
+                header('Location: contact.php?sent=1');
+                exit;
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+                $errors[] = $isKurdish
+                    ? 'نامەکە نەنێردرا. تکایە دواتر هەوڵ بدەرەوە.'
+                    : 'Your message could not be sent. Please try again later.';
+            }
+        }
+    }
+}
+
+include 'includes/header.php';
 include 'includes/navbar.php';
 ?>
 
@@ -61,7 +127,29 @@ include 'includes/navbar.php';
                         </div>
                     </div>
 
-                    <form class="cp-form">
+                    <?php if ($sent): ?>
+                        <div class="cp-alert cp-alert-success" role="status"
+                             style="padding:14px 16px;border-radius:12px;background:#e8f7ee;color:#15803d;border:1px solid #bbe5c9;margin-bottom:18px;font-weight:500;">
+                            <?= $isKurdish
+                                ? 'سوپاس! نامەکەت بە سەرکەوتوویی نێردرا.'
+                                : 'Thank you! Your message has been sent successfully.' ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ($errors): ?>
+                        <div class="cp-alert cp-alert-error" role="alert"
+                             style="padding:14px 16px;border-radius:12px;background:#fdecec;color:#b91c1c;border:1px solid #f6c7c7;margin-bottom:18px;font-weight:500;">
+                            <ul style="list-style:none;margin:0;padding:0;">
+                                <?php foreach ($errors as $error): ?>
+                                    <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+
+                    <form class="cp-form" method="post" action="contact.php">
+
+                        <?= csrfField() ?>
 
                         <div class="cp-form-row">
 
@@ -76,6 +164,8 @@ include 'includes/navbar.php';
                                        id="contact-name"
                                        name="name"
                                        autocomplete="name"
+                                       maxlength="150"
+                                       value="<?= htmlspecialchars($formData['name'], ENT_QUOTES, 'UTF-8') ?>"
                                        required>
                             </div>
 
@@ -90,6 +180,8 @@ include 'includes/navbar.php';
                                        id="contact-email"
                                        name="email"
                                        autocomplete="email"
+                                       maxlength="150"
+                                       value="<?= htmlspecialchars($formData['email'], ENT_QUOTES, 'UTF-8') ?>"
                                        required>
                             </div>
 
@@ -113,31 +205,31 @@ include 'includes/navbar.php';
                                         : 'Select a subject' ?>
                                 </option>
 
-                                <option value="general">
+                                <option value="general" <?= $formData['subject'] === 'general' ? 'selected' : '' ?>>
                                     <?= $isKurdish
                                         ? 'پرسیاری گشتی'
                                         : 'General inquiry' ?>
                                 </option>
 
-                                <option value="university">
+                                <option value="university" <?= $formData['subject'] === 'university' ? 'selected' : '' ?>>
                                     <?= $isKurdish
                                         ? 'زانیاری زانکۆ'
                                         : 'University information' ?>
                                 </option>
 
-                                <option value="program">
+                                <option value="program" <?= $formData['subject'] === 'program' ? 'selected' : '' ?>>
                                     <?= $isKurdish
                                         ? 'بەرنامەکانی خوێندن'
                                         : 'Study programs' ?>
                                 </option>
 
-                                <option value="feedback">
+                                <option value="feedback" <?= $formData['subject'] === 'feedback' ? 'selected' : '' ?>>
                                     <?= $isKurdish
                                         ? 'پێشنیار'
                                         : 'Feedback' ?>
                                 </option>
 
-                                <option value="technical">
+                                <option value="technical" <?= $formData['subject'] === 'technical' ? 'selected' : '' ?>>
                                     <?= $isKurdish
                                         ? 'کێشەی تەکنیکی'
                                         : 'Technical issue' ?>
@@ -158,13 +250,12 @@ include 'includes/navbar.php';
                             <textarea id="contact-message"
                                       name="message"
                                       rows="6"
-                                      required></textarea>
+                                      required><?= htmlspecialchars($formData['message'], ENT_QUOTES, 'UTF-8') ?></textarea>
 
                         </div>
 
-                        <button type="button"
-                                class="cp-submit"
-                                disabled>
+                        <button type="submit"
+                                class="cp-submit">
 
                             <i data-lucide="send"></i>
 
@@ -173,12 +264,6 @@ include 'includes/navbar.php';
                                 : 'Send message' ?>
 
                         </button>
-
-                        <p class="cp-form-note">
-                            <?= $isKurdish
-                                ? 'خزمەتی ناردنی نامە بە زوویی بەردەست دەبێت.'
-                                : 'Message submission is not available yet.' ?>
-                        </p>
 
                     </form>
 
